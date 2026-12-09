@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => ({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    env: { VITE_API_BASE_URL: 'http://api.test/api' },
     passWithNoTests: true,
   },
 }))
