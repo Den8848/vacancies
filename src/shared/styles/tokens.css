@@ -17,6 +17,10 @@
   --color-border: #adb8cc;
   --color-border-hover: #7d8aa3;
   --color-divider: #e5e7eb;
+  /* Not in the design: reuses the hot badge text color for validation errors */
+  --color-danger: #b03000;
+  --color-skeleton: var(--color-divider);
+  --color-skeleton-highlight: var(--color-bg);
 
   --color-badge-closed-bg: #e5e7eb;
   --color-badge-closed-text: #4b5563;
@@ -104,9 +108,11 @@
 
   /* Motion */
   --transition-fast: 150ms ease;
+  --duration-shimmer: 1.4s;
 
   /* Opacity */
   --opacity-muted: 0.5;
+  --opacity-disabled: 0.4;
 }
 
 /* Must stay in sync with $breakpoint-mobile-max in mixins.scss: custom properties cannot be used in media queries. */
