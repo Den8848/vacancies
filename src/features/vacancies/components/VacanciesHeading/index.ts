@@ -1,0 +1,1 @@
+export { VacanciesHeading } from './VacanciesHeading'

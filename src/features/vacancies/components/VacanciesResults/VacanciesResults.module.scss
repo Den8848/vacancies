@@ -1,0 +1,11 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  transition: opacity var(--transition-fast);
+}
+
+// Previous results stay visible while the next ones load, dimmed to show they are outdated.
+.stale {
+  opacity: var(--opacity-muted);
+}

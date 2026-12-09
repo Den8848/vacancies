@@ -1,0 +1,1 @@
+export { VacanciesResults } from './VacanciesResults'
