@@ -1,0 +1,19 @@
+@use 'tokens';
+@use 'reset';
+@use 'mixins';
+
+body {
+  @include mixins.text('control');
+
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+:focus-visible {
+  @include mixins.focus-ring;
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}

@@ -1,0 +1,121 @@
+/*
+ * Design tokens extracted from the Figma file.
+ * Components must use these variables instead of raw values.
+ */
+:root {
+  /* Colors */
+  --color-text: #1f2c47;
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #6e7283;
+  --color-link: #0074ad;
+  --color-link-hover: #005a87;
+  --color-primary: #d81b60;
+  --color-primary-hover: #b8154f;
+  --color-primary-soft: #fde7ef;
+  --color-bg: #f3f5f7;
+  --color-surface: #ffffff;
+  --color-border: #adb8cc;
+  --color-border-hover: #7d8aa3;
+  --color-divider: #e5e7eb;
+
+  --color-badge-closed-bg: #e5e7eb;
+  --color-badge-closed-text: #4b5563;
+  --color-badge-hot-bg: #ffe8e0;
+  --color-badge-hot-text: #b03000;
+
+  /* Avatar tile palette, picked deterministically from the company name hash */
+  --color-avatar-1: #0074ad;
+  --color-avatar-2: #2e7d32;
+  --color-avatar-3: #7b1fa2;
+  --color-avatar-4: #ad1457;
+  --color-avatar-5: #00796b;
+  --color-avatar-6: #c2410c;
+
+  /* Typography */
+  --font-family:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  /* Text styles: weight size/line-height family. Mobile overrides are below. */
+  --text-h1: 600 28px/34px var(--font-family);
+  --text-details-title: 600 28px/34px var(--font-family);
+  --text-card-title: 600 18px/26px var(--font-family);
+  --text-section-title: 600 20px/28px var(--font-family);
+  --text-company: 400 14px/22px var(--font-family);
+  --text-details-company: 400 16px/22px var(--font-family);
+  --text-body: 400 14px/22px var(--font-family);
+  --text-paragraph: 400 16px/26px var(--font-family);
+  --text-value: 600 15px/22px var(--font-family);
+  --text-control: 400 16px/24px var(--font-family);
+  --text-button: 600 16px/24px var(--font-family);
+  --text-button-sm: 600 15px/24px var(--font-family);
+  --text-badge: 400 13px/16px var(--font-family);
+  --text-badge-lg: 400 13px/20px var(--font-family);
+  --text-label: 400 13px/18px var(--font-family);
+  --text-caption: 400 12px/16px var(--font-family);
+  --text-avatar: 600 22px/26px var(--font-family);
+  --text-avatar-lg: 600 28px/39px var(--font-family);
+
+  /* Spacing */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-15: 15px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  /* Radii */
+  --radius-xs: 5px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Sizes */
+  --size-control: 44px;
+  --size-checkbox: 20px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-avatar-sm: 48px;
+  --size-avatar-md: 56px;
+  --size-avatar-lg: 72px;
+  --size-filter-control: 200px;
+  --size-container: 1200px;
+  --size-content: 760px;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* Focus */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+
+  /* Opacity */
+  --opacity-muted: 0.5;
+}
+
+/* Must stay in sync with $breakpoint-mobile-max in mixins.scss: custom properties cannot be used in media queries. */
+@media (max-width: 767px) {
+  :root {
+    --text-details-title: 600 22px/28px var(--font-family);
+    --text-card-title: 600 16px/22px var(--font-family);
+    --text-details-company: 400 15px/22px var(--font-family);
+    --text-avatar: 600 20px/26px var(--font-family);
+    --text-avatar-lg: 600 24px/34px var(--font-family);
+  }
+}
