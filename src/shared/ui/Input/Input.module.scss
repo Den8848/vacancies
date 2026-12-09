@@ -1,0 +1,45 @@
+@use '@/shared/styles/mixins' as *;
+
+.field {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  height: var(--size-control);
+  padding: 0 var(--space-12);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  // The input has no border of its own, so the ring is drawn around the whole field.
+  &:focus-within {
+    @include focus-ring;
+  }
+
+  &:has([aria-invalid='true']) {
+    border-color: var(--color-danger);
+  }
+}
+
+.icon {
+  color: var(--color-text-muted);
+}
+
+.input {
+  @include text('control');
+
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+}

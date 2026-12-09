@@ -1,0 +1,26 @@
+@use '@/shared/styles/mixins' as *;
+
+.badge {
+  display: inline-block;
+  padding: var(--space-2) var(--space-10);
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.sm {
+  @include text('badge');
+}
+
+.md {
+  @include text('badge-lg');
+}
+
+.hot {
+  color: var(--color-badge-hot-text);
+  background-color: var(--color-badge-hot-bg);
+}
+
+.closed {
+  color: var(--color-badge-closed-text);
+  background-color: var(--color-badge-closed-bg);
+}

@@ -1,0 +1,35 @@
+@use '@/shared/styles/mixins' as *;
+
+.field {
+  position: relative;
+}
+
+.select {
+  @include text('control');
+
+  width: 100%;
+  height: var(--size-control);
+  padding: 0 calc(var(--space-12) + var(--size-icon-lg) + var(--space-8)) 0 var(--space-12);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+  appearance: none;
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-12);
+  color: var(--color-text);
+  pointer-events: none;
+  transform: translateY(-50%);
+}

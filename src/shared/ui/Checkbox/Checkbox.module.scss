@@ -1,0 +1,54 @@
+@use '@/shared/styles/mixins' as *;
+
+.root {
+  @include text('control');
+
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: center;
+  min-height: var(--size-control);
+  cursor: pointer;
+  user-select: none;
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.input {
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
+  margin: 0;
+  cursor: pointer;
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xs);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+  appearance: none;
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  &:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+}
+
+.check {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--color-surface);
+  pointer-events: none;
+  opacity: 0;
+
+  .input:checked + & {
+    opacity: 1;
+  }
+}

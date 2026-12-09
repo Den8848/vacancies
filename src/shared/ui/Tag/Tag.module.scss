@@ -1,0 +1,11 @@
+@use '@/shared/styles/mixins' as *;
+
+.tag {
+  @include text('body');
+
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-pill);
+}

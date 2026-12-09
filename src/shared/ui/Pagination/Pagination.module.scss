@@ -1,0 +1,43 @@
+@use '@/shared/styles/mixins' as *;
+
+.pagination {
+  display: flex;
+  justify-content: center;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  justify-content: center;
+}
+
+.item {
+  @include text('control');
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  color: var(--color-text);
+  // A transparent border keeps the size stable when the active border appears.
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+button.item {
+  &:hover:not(:disabled) {
+    background-color: var(--color-surface);
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+  }
+}
+
+.active {
+  background-color: var(--color-surface);
+  border-color: var(--color-text);
+}
