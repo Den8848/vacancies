@@ -27,7 +27,7 @@ export const VacancyDetails = ({ vacancy, favoriteSlot }: Props) => {
     <article className={styles.card} aria-labelledby={titleId}>
       <header className={styles.header}>
         <div className={styles.identity}>
-          <Avatar name={company.name} src={company.logo} variant="details" />
+          <Avatar name={company.name} variant="details" />
           <div className={styles.heading}>
             <h1 id={titleId} className={styles.title}>
               {title}

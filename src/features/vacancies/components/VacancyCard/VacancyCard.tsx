@@ -25,7 +25,7 @@ export const VacancyCard = ({ vacancy, linkState, favoriteSlot }: Props) => {
 
   return (
     <article className={cn(styles.card, isClosed && styles.closed)} aria-labelledby={titleId}>
-      <Avatar name={company.name} src={company.logo} className={styles.avatar} />
+      <Avatar name={company.name} className={styles.avatar} />
 
       <div className={styles.main}>
         <div className={styles.header}>
