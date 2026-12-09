@@ -1,0 +1,202 @@
+@use '@/shared/styles/mixins' as *;
+
+.card {
+  position: relative;
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16) var(--space-20) var(--space-24);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  // Mobile reorders the card: wrappers dissolve and every leaf is placed on one grid.
+  @include mobile {
+    display: grid;
+    grid-template-areas:
+      'avatar title favorite'
+      'avatar company favorite'
+      'badges badges badges'
+      'location location location'
+      'salary salary salary'
+      'tags tags tags'
+      'time time time';
+    grid-template-columns: var(--size-avatar-sm) minmax(0, 1fr) auto;
+    gap: 0 var(--space-12);
+    padding: var(--space-16) var(--space-12) var(--space-16) var(--space-16);
+    border-radius: var(--radius-xl);
+  }
+}
+
+.avatar {
+  grid-area: avatar;
+
+  @include mobile {
+    align-self: center;
+  }
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.main,
+.header,
+.titleRow,
+.meta,
+.aside {
+  @include mobile {
+    display: contents;
+  }
+}
+
+.title {
+  @include text('card-title');
+
+  grid-area: title;
+  align-self: end;
+}
+
+.link {
+  color: var(--color-link);
+
+  // Stretched link: the whole card is clickable without nesting interactive elements.
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    border-radius: inherit;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      @include focus-ring;
+    }
+  }
+}
+
+.card:hover .link {
+  text-decoration: underline;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  grid-area: badges;
+
+  @include mobile {
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+  }
+}
+
+.company {
+  @include text('company');
+
+  grid-area: company;
+  color: var(--color-text-muted);
+
+  @include mobile {
+    margin-top: var(--space-2);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-20);
+  align-items: center;
+
+  // Both children render nothing when data is missing; no empty gap is left behind.
+  &:empty {
+    display: none;
+  }
+}
+
+.location {
+  grid-area: location;
+}
+
+.salary {
+  grid-area: salary;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  grid-area: tags;
+}
+
+.location,
+.salary,
+.tags {
+  @include mobile {
+    margin-top: var(--space-12);
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.favorite {
+  position: relative;
+  z-index: 1;
+  grid-area: favorite;
+
+  @include mobile {
+    align-self: center;
+  }
+}
+
+.time {
+  @include text('caption');
+
+  grid-area: time;
+  margin-top: auto;
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+
+  @include mobile {
+    margin-top: var(--space-12);
+  }
+}
+
+.closed {
+  .avatar {
+    opacity: var(--opacity-muted);
+  }
+
+  .link,
+  .salary {
+    color: var(--color-text-muted);
+  }
+}

@@ -1,4 +1,4 @@
-import { LOCALE } from './locale'
+import { formatNumber } from './formatNumber'
 
 export type SalaryRange = {
   from?: number | null
@@ -6,11 +6,8 @@ export type SalaryRange = {
 }
 
 const CURRENCY = 'грн'
-const NBSP = ' '
+const NBSP = '\u00A0'
 
-const numberFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 })
-
-const formatAmount = (value: number) => numberFormat.format(value)
 const withCurrency = (text: string) => `${text}${NBSP}${CURRENCY}`
 
 export const formatSalary = (salary: SalaryRange | null | undefined): string | null => {
@@ -20,11 +17,11 @@ export const formatSalary = (salary: SalaryRange | null | undefined): string | n
   const to = typeof salary.to === 'number' ? salary.to : null
 
   if (from !== null && to !== null) {
-    if (from === to) return withCurrency(formatAmount(from))
-    return withCurrency(`${formatAmount(from)}${NBSP}– ${formatAmount(to)}`)
+    if (from === to) return withCurrency(formatNumber(from))
+    return withCurrency(`${formatNumber(from)}${NBSP}– ${formatNumber(to)}`)
   }
-  if (from !== null) return withCurrency(`від${NBSP}${formatAmount(from)}`)
-  if (to !== null) return withCurrency(`до${NBSP}${formatAmount(to)}`)
+  if (from !== null) return withCurrency(`від${NBSP}${formatNumber(from)}`)
+  if (to !== null) return withCurrency(`до${NBSP}${formatNumber(to)}`)
 
   return null
 }

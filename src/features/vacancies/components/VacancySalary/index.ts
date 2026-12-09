@@ -1,0 +1,1 @@
+export { VacancySalary } from './VacancySalary'

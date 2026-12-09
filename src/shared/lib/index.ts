@@ -1,5 +1,6 @@
 export { cn } from './cn'
 export { formatDate } from './formatDate'
+export { formatNumber } from './formatNumber'
 export { formatRelativeTime } from './formatRelativeTime'
 export { formatSalary, type SalaryRange } from './formatSalary'
 export { getPaginationRange, type PaginationItem } from './getPaginationRange'

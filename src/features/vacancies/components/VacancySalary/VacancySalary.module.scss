@@ -1,0 +1,7 @@
+@use '@/shared/styles/mixins' as *;
+
+.salary {
+  @include text('value');
+
+  color: var(--color-text);
+}
