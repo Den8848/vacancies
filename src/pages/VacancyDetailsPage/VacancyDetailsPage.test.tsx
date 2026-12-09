@@ -88,6 +88,7 @@ describe('VacancyDetailsPage', () => {
 
     await user.click(await screen.findByRole('link', { name: 'Дизайнер' }))
     expect(router.state.location.pathname).toBe('/vacancies/5')
+    await waitFor(() => expect(screen.getByRole('main')).toHaveFocus())
 
     const backLink = await screen.findByRole('link', { name: 'До списку вакансій' })
     expect(backLink).toHaveAttribute('href', '/?q=design&page=2')

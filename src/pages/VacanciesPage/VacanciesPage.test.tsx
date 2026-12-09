@@ -35,12 +35,15 @@ describe('VacanciesPage', () => {
     mockVacancies(() => listPage(3))
     renderWithProviders(undefined, { route: '/' })
 
-    expect(screen.getByRole('status')).toHaveTextContent('Завантаження вакансій')
+    expect(screen.getByText('Завантаження вакансій…')).toBeInTheDocument()
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Знайдено 3 вакансії' }),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(3)
     expect(document.title).toBe('Вакансії')
+    expect(
+      screen.getByText('Знайдено 3 вакансії', { selector: '[role="status"]' }),
+    ).toBeInTheDocument()
   })
 
   it('applies filters on submit and reflects them in the URL and the request', async () => {
@@ -193,6 +196,7 @@ describe('VacanciesPage', () => {
       ),
     )
     expect(requests.at(-1)?.get('page')).toBe('2')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus()
     expect(requests.at(-1)?.get('q')).toBe('react')
   })
 

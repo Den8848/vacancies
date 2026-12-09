@@ -2,4 +2,9 @@
 
 .heading {
   @include text('h1');
+
+  // Focus is moved here programmatically after pagination; no ring is needed on a heading.
+  &:focus-visible {
+    outline: none;
+  }
 }
