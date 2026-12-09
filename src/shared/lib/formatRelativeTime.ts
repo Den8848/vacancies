@@ -21,6 +21,9 @@ const UNITS: ReadonlyArray<{ unit: Intl.RelativeTimeFormatUnit; seconds: number 
 const wordFormat = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' })
 const numericFormat = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'always' })
 
+// CLDR spells it «учора»; the design uses the equally standard «вчора».
+const YESTERDAY = 'вчора'
+
 export const formatRelativeTime = (date: Date | string, now: Date = new Date()): string => {
   const elapsedMs = now.getTime() - new Date(date).getTime()
   // Dates slightly in the future (clock skew) are treated as "now".
@@ -30,6 +33,8 @@ export const formatRelativeTime = (date: Date | string, now: Date = new Date()):
   if (!match) return wordFormat.format(0, 'second')
 
   const value = Math.floor(elapsedSeconds / match.seconds)
+  if (value === 1 && match.unit === 'day') return YESTERDAY
+
   const formatter = value === 1 ? wordFormat : numericFormat
 
   return formatter.format(-value, match.unit)

@@ -21,7 +21,7 @@ describe('formatRelativeTime', () => {
     [minutesAgo(5), '5 хвилин тому'],
     [hoursAgo(2), '2 години тому'],
     [hoursAgo(5), '5 годин тому'],
-    [daysAgo(1), 'учора'],
+    [daysAgo(1), 'вчора'],
     [daysAgo(2), '2 дні тому'],
     [daysAgo(5), '5 днів тому'],
     [daysAgo(14), '2 тижні тому'],
