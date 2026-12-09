@@ -1,4 +1,5 @@
 export { Avatar, type AvatarVariant } from './Avatar'
+export { BackLink } from './BackLink'
 export { Badge, type BadgeSize, type BadgeVariant } from './Badge'
 export { Button, type ButtonVariant } from './Button'
 export { Checkbox } from './Checkbox'

@@ -1,3 +1,5 @@
+// Validates the environment before anything else runs, so misconfiguration fails fast.
+import '@/shared/config/env'
 import '@/app/styles'
 
 import { StrictMode } from 'react'
