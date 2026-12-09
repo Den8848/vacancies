@@ -6,6 +6,13 @@
   "engines": {
     "node": ">=22"
   },
+  "sideEffects": [
+    "*.css",
+    "*.scss",
+    "./src/main.tsx",
+    "./src/app/styles.ts",
+    "./src/shared/config/env.ts"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
