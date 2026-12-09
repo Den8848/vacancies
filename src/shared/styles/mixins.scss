@@ -1,6 +1,8 @@
 @use 'sass:list';
 
 $breakpoint-mobile-max: 767px;
+// Not in the design (375 and 1280 only): keeps intermediate widths from cramping dense rows.
+$breakpoint-tablet-max: 1023px;
 
 $text-styles: (
   'h1',
@@ -25,6 +27,12 @@ $text-styles: (
 
 @mixin mobile {
   @media (max-width: $breakpoint-mobile-max) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: $breakpoint-mobile-max + 1) and (max-width: $breakpoint-tablet-max) {
     @content;
   }
 }

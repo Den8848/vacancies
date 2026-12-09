@@ -38,6 +38,12 @@
   padding: 0;
   background: none;
   border: none;
+  // Safari draws its own rounded search field on top of ours.
+  appearance: none;
+
+  &::-webkit-search-decoration {
+    appearance: none;
+  }
 
   &:focus-visible {
     outline: none;
