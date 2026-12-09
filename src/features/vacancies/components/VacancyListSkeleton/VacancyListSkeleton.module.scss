@@ -1,0 +1,60 @@
+@use '@/shared/styles/mixins' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.card {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16) var(--space-20) var(--space-24);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  @include mobile {
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-12) var(--space-16) var(--space-16);
+    border-radius: var(--radius-xl);
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+
+  @include mobile {
+    width: var(--size-avatar-sm);
+    height: var(--size-avatar-sm);
+  }
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.title,
+.line,
+.lineShort {
+  height: var(--space-16);
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  width: 60%;
+  height: var(--space-20);
+}
+
+.line {
+  width: 40%;
+}
+
+.lineShort {
+  width: 25%;
+}

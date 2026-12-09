@@ -1,0 +1,1 @@
+export { VacancyListSkeleton } from './VacancyListSkeleton'
