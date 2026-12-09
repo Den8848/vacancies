@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router'
 
+import { FavoriteButton } from '@/features/favorites'
 import {
   VacanciesHeading,
   VacanciesResults,
@@ -24,6 +25,7 @@ export const VacanciesPage = () => {
         linkState={{ search }}
         onPageChange={setPage}
         onReset={resetFilters}
+        renderFavorite={(vacancy) => <FavoriteButton vacancy={vacancy} variant="icon" />}
       />
     </>
   )

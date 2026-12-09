@@ -1,5 +1,6 @@
 import { useLocation, useParams } from 'react-router'
 
+import { FavoriteButton } from '@/features/favorites'
 import { getBackSearch, parseVacancyId, VacancyDetailsContent } from '@/features/vacancies'
 import { ROUTES } from '@/shared/config/routes'
 import { BackLink } from '@/shared/ui'
@@ -16,7 +17,10 @@ export const VacancyDetailsPage = () => {
       <BackLink to={{ pathname: ROUTES.home, search: getBackSearch(state) }}>
         До списку вакансій
       </BackLink>
-      <VacancyDetailsContent id={parseVacancyId(id)} />
+      <VacancyDetailsContent
+        id={parseVacancyId(id)}
+        renderFavorite={(vacancy) => <FavoriteButton vacancy={vacancy} variant="button" />}
+      />
     </div>
   )
 }
