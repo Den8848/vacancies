@@ -1,0 +1,81 @@
+@use '@/shared/styles/mixins' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-32);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  @include mobile {
+    gap: var(--space-20);
+    padding: var(--space-20);
+    border-radius: var(--radius-xl);
+  }
+}
+
+.header {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+  border-radius: var(--radius-md);
+
+  @include mobile {
+    width: var(--size-avatar-md);
+    height: var(--size-avatar-md);
+  }
+}
+
+.heading,
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.title,
+.company,
+.facts,
+.line,
+.lineShort {
+  border-radius: var(--radius-pill);
+}
+
+.title {
+  width: 60%;
+  height: var(--space-24);
+}
+
+.company {
+  width: 30%;
+  height: var(--space-16);
+}
+
+.facts {
+  width: 50%;
+  height: var(--space-40);
+  border-radius: var(--radius-sm);
+}
+
+.line,
+.lineShort {
+  height: var(--space-16);
+}
+
+.line {
+  width: 100%;
+  max-width: var(--size-content);
+}
+
+.lineShort {
+  width: 40%;
+}

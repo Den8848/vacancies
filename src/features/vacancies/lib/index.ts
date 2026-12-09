@@ -8,4 +8,6 @@ export {
   type VacancyFilterValues,
 } from './filters'
 export { getLocationLabel, REMOTE_LABEL } from './getLocationLabel'
-export type { VacancyLinkState } from './linkState'
+export { getBackSearch, type VacancyLinkState } from './linkState'
+export { parseVacancyId } from './parseVacancyId'
+export { splitParagraphs, type Paragraph } from './splitParagraphs'

@@ -1,0 +1,125 @@
+@use '@/shared/styles/mixins' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-32);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  @include mobile {
+    gap: var(--space-20);
+    padding: var(--space-20);
+    border-radius: var(--radius-xl);
+  }
+}
+
+.header {
+  display: flex;
+  gap: var(--space-20);
+  align-items: flex-start;
+
+  @include mobile {
+    flex-direction: column;
+    gap: var(--space-16);
+    align-items: stretch;
+  }
+}
+
+.identity {
+  display: flex;
+  flex: 1;
+  gap: var(--space-16);
+  align-items: center;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.title {
+  @include text('details-title');
+}
+
+.company {
+  @include text('details-company');
+
+  color: var(--color-text-muted);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+.divider {
+  margin: 0;
+  border-top: var(--border-width) solid var(--color-divider);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16) var(--space-48);
+
+  @include mobile {
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  @include text('label');
+
+  color: var(--color-text-muted);
+}
+
+.value {
+  @include text('value');
+
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: var(--size-content);
+}
+
+.descriptionTitle {
+  @include text('section-title');
+}
+
+.paragraph {
+  @include text('paragraph');
+}

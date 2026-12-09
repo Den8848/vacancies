@@ -1,0 +1,11 @@
+@use '@/shared/styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+
+  @include mobile {
+    gap: var(--space-16);
+  }
+}
