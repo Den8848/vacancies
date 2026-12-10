@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Pagination } from './Pagination'
 
@@ -57,5 +57,24 @@ describe('Pagination', () => {
       .getAllByRole('button', { name: /^Сторінка/ })
       .map((button) => button.textContent)
     expect(pageButtons).toEqual(['1', '4', '5', '6', '10'])
+  })
+
+  describe('on small screens', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    it('shows fewer page numbers so the row fits a phone', () => {
+      vi.stubGlobal(
+        'matchMedia',
+        vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+      )
+      renderPagination(5, 10)
+
+      const pageButtons = screen
+        .getAllByRole('button', { name: /^Сторінка/ })
+        .map((button) => button.textContent)
+      expect(pageButtons).toEqual(['1', '5', '10'])
+    })
   })
 })

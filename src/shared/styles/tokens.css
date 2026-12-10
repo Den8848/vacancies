@@ -87,6 +87,7 @@
 
   /* Sizes */
   --size-control: 44px;
+  --size-pagination-item-min: 32px;
   --size-checkbox: 20px;
   --size-icon-sm: 16px;
   --size-icon-md: 20px;

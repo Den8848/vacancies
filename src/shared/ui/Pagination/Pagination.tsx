@@ -1,4 +1,5 @@
-import { cn, getPaginationRange } from '@/shared/lib'
+import { MOBILE_MEDIA_QUERY } from '@/shared/config/breakpoints'
+import { cn, getPaginationRange, useMediaQuery } from '@/shared/lib'
 
 import { Icon } from '../Icon'
 import styles from './Pagination.module.scss'
@@ -11,11 +12,16 @@ type Props = {
 }
 
 const FIRST_PAGE = 1
+// Fewer page numbers on phones keeps the row at most 7 items, so it fits a 320px screen.
+const COMPACT_SIBLINGS = 0
+const DEFAULT_SIBLINGS = 1
 
 export const Pagination = ({ page, pages, onPageChange, className }: Props) => {
+  const isCompact = useMediaQuery(MOBILE_MEDIA_QUERY)
+
   if (pages <= FIRST_PAGE) return null
 
-  const items = getPaginationRange(page, pages)
+  const items = getPaginationRange(page, pages, isCompact ? COMPACT_SIBLINGS : DEFAULT_SIBLINGS)
 
   return (
     <nav aria-label="Пагінація" className={cn(styles.pagination, className)}>
