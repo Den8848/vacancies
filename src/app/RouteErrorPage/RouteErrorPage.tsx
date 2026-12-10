@@ -10,13 +10,10 @@ import styles from './RouteErrorPage.module.scss'
 const HTTP_NOT_FOUND = 404
 const TITLE = 'Щось пішло не так'
 
-export const RouteErrorPage = () => {
-  const error = useRouteError()
+// A separate component, so its document title effect never runs on the 404 branch:
+// a parent's effect fires after the child's and would overwrite the not found title.
+const UnexpectedError = () => {
   useDocumentTitle(TITLE)
-
-  if (isRouteErrorResponse(error) && error.status === HTTP_NOT_FOUND) {
-    return <NotFoundPage />
-  }
 
   return (
     <section className={styles.root} role="alert" aria-labelledby="route-error-title">
@@ -31,5 +28,15 @@ export const RouteErrorPage = () => {
         </BackLink>
       </div>
     </section>
+  )
+}
+
+export const RouteErrorPage = () => {
+  const error = useRouteError()
+
+  return isRouteErrorResponse(error) && error.status === HTTP_NOT_FOUND ? (
+    <NotFoundPage />
+  ) : (
+    <UnexpectedError />
   )
 }
