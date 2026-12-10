@@ -11,7 +11,7 @@
   border-radius: var(--radius-xs);
   transition: color var(--transition-fast);
 
-  &:hover {
+  @include hover {
     color: var(--color-link-hover);
     text-decoration: underline;
   }

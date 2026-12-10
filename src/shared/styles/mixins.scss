@@ -47,6 +47,15 @@ $text-styles: (
   letter-spacing: 0;
 }
 
+// Touch screens keep :hover after a tap, which would leave e.g. an unsaved heart looking saved.
+@mixin hover($modifier: '') {
+  @media (hover: hover) {
+    &:hover#{$modifier} {
+      @content;
+    }
+  }
+}
+
 @mixin focus-ring {
   outline: var(--focus-ring-width) solid var(--color-link);
   outline-offset: var(--focus-ring-offset);

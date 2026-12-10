@@ -30,7 +30,7 @@
     border-color var(--transition-fast);
   appearance: none;
 
-  &:hover {
+  @include hover {
     border-color: var(--color-border-hover);
   }
 

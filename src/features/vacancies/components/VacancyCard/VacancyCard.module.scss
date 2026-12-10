@@ -10,7 +10,12 @@
   border-radius: var(--radius-lg);
   transition: border-color var(--transition-fast);
 
-  &:hover {
+  @include hover {
+    border-color: var(--color-border-hover);
+  }
+
+  // Tap feedback on touch screens, where hover does not apply.
+  &:active {
     border-color: var(--color-border-hover);
   }
 
@@ -103,8 +108,10 @@
   }
 }
 
-.card:hover .link {
-  text-decoration: underline;
+@media (hover: hover) {
+  .card:hover .link {
+    text-decoration: underline;
+  }
 }
 
 .badges {

@@ -2,6 +2,11 @@
 @use 'reset';
 @use 'mixins';
 
+html {
+  // Android highlights the stretched card link as a sharp rectangle over the rounded card.
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   @include mixins.text('control');
 

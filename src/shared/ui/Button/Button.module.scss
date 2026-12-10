@@ -25,7 +25,7 @@
   color: var(--color-surface);
   background-color: var(--color-primary);
 
-  &:hover:not(:disabled) {
+  @include hover(':not(:disabled)') {
     background-color: var(--color-primary-hover);
   }
 }
@@ -35,7 +35,7 @@
   background-color: var(--color-surface);
   border-color: var(--color-border);
 
-  &:hover:not(:disabled) {
+  @include hover(':not(:disabled)') {
     border-color: var(--color-border-hover);
   }
 }
