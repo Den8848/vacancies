@@ -64,6 +64,7 @@ The value is validated with Zod at startup (`src/shared/config/env.ts`). If it i
 | `npm run typecheck` | Run the TypeScript compiler without emitting     |
 | `npm test`          | Run tests in watch mode                          |
 | `npm run test:run`  | Run tests once                                   |
+| `npm run test:e2e`  | Run Playwright smoke tests on a production build |
 | `npm run analyze`   | Build and open a bundle size report              |
 
 ## Architecture
@@ -156,6 +157,21 @@ npm run test:run
 
 Tests query the DOM by role, label and text, as a user would. There are no snapshot tests and no tests of implementation details. A request without a mock handler fails the test.
 
+### End-to-end smoke tests
+
+```bash
+npx playwright install chromium   # once
+npm run test:e2e
+```
+
+Playwright builds the app, serves it with `vite preview` and runs in Chromium on a desktop and a mobile viewport. The API is mocked by intercepting the network, so the real API is never called. The tests cover:
+
+- list → details → save → back, with the filters kept;
+- a direct visit and a reload on the details route;
+- the not-found screen;
+- loading the details page as a separate chunk;
+- a mobile layout guard: jsdom cannot see layout, so this is the only test that would catch a broken grid.
+
 CI (GitHub Actions) runs lint, typecheck, tests and build on every push and pull request to `main`.
 
 ## What I intentionally didn't do, and why
@@ -166,7 +182,7 @@ CI (GitHub Actions) runs lint, typecheck, tests and build on every push and pull
 - **i18n.** The interface has a single language, so plain strings and `Intl` are enough. A translation layer would be overhead with no benefit.
 - **Error monitoring and analytics (Sentry and similar).** These are out of scope for a test task. The route error boundary is where reporting would plug in.
 - **SSR.** A client-side SPA meets the requirements. There is no SEO requirement for search results here.
-- **End-to-end tests.** The integration tests already cover the user flows against real routes and a mocked network.
+- **Running e2e in CI, or more e2e scenarios.** The smoke suite is a local safety net. The detailed scenarios already live in the faster integration tests.
 - **Design gaps, filled in restrained ways:**
   - hover and focus states;
   - the checked checkbox;
