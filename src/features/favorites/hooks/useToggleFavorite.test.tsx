@@ -1,11 +1,16 @@
-import { screen, waitFor } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { renderHook, screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
+import type { ReactNode } from 'react'
 import { describe, expect, it } from 'vitest'
 
+import { vacancyKeys } from '@/features/vacancies'
 import { createVacanciesPage, createVacancy } from '@/test/fixtures'
 import { apiUrl } from '@/test/handlers'
 import { renderWithProviders } from '@/test/renderWithProviders'
 import { server } from '@/test/server'
+
+import { useToggleFavorite } from './useToggleFavorite'
 
 const HTTP_NO_CONTENT = 204
 const HTTP_SERVER_ERROR = 500
@@ -122,6 +127,37 @@ describe('useToggleFavorite', () => {
         'aria-pressed',
         'false',
       ),
+    )
+  })
+
+  it('refreshes the details of every toggled vacancy when writes settle out of order', async () => {
+    const pendingWrites = new Map<number, () => void>()
+    server.use(
+      http.post(apiUrl('/favorites/:id'), async ({ params }) => {
+        await new Promise<void>((resolve) => pendingWrites.set(Number(params.id), resolve))
+        return new HttpResponse(null, { status: HTTP_NO_CONTENT })
+      }),
+    )
+    const [firstId, secondId] = [1, 2]
+    const queryClient = new QueryClient()
+    queryClient.setQueryData(vacancyKeys.detail(firstId), createVacancy({ id: firstId }))
+    queryClient.setQueryData(vacancyKeys.detail(secondId), createVacancy({ id: secondId }))
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
+    const { result } = renderHook(() => useToggleFavorite(), { wrapper })
+
+    result.current.mutate({ id: firstId, isFavorite: true })
+    result.current.mutate({ id: secondId, isFavorite: true })
+    await waitFor(() => expect(pendingWrites.size).toBe(2))
+
+    // The first write settles while the second is in flight, so only the second one refetches.
+    pendingWrites.get(firstId)?.()
+    await waitFor(() => expect(queryClient.isMutating()).toBe(1))
+    pendingWrites.get(secondId)?.()
+
+    await waitFor(() =>
+      expect(queryClient.getQueryState(vacancyKeys.detail(firstId))?.isInvalidated).toBe(true),
     )
   })
 })

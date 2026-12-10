@@ -53,14 +53,15 @@ export const useToggleFavorite = () => {
       queryClient.setQueryData(vacancyKeys.detail(id), context.previousDetail)
     },
 
-    onSettled: async (_data, _error, { id }) => {
+    onSettled: async () => {
       // With rapid toggles, only the last settled mutation refetches, so earlier
       // responses cannot overwrite the optimistic state of the ones still in flight.
+      // That last one may belong to another vacancy, so every details entry is refreshed.
       if (queryClient.isMutating({ mutationKey: TOGGLE_FAVORITE_KEY }) > 1) return
 
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: vacancyKeys.lists() }),
-        queryClient.invalidateQueries({ queryKey: vacancyKeys.detail(id) }),
+        queryClient.invalidateQueries({ queryKey: vacancyKeys.details() }),
       ])
     },
   })
