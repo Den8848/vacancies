@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 
@@ -27,7 +27,7 @@ describe('RouteErrorPage', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Сторінку не знайдено' }),
     ).toBeInTheDocument()
-    expect(document.title).toBe('Сторінку не знайдено — Вакансії')
+    await waitFor(() => expect(document.title).toBe('Сторінку не знайдено — Вакансії'))
   })
 
   it('shows a generic error with a reload button otherwise', async () => {
@@ -37,6 +37,6 @@ describe('RouteErrorPage', () => {
       await screen.findByRole('heading', { level: 1, name: 'Щось пішло не так' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Оновити сторінку' })).toBeInTheDocument()
-    expect(document.title).toBe('Щось пішло не так — Вакансії')
+    await waitFor(() => expect(document.title).toBe('Щось пішло не так — Вакансії'))
   })
 })
