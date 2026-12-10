@@ -8,23 +8,33 @@ export const useVacancyFilters = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = useMemo(() => parseFilters(searchParams), [searchParams])
 
+  const navigate = useCallback(
+    (next: URLSearchParams) => {
+      // The router pushes a new history entry even for the same URL, so a repeated search
+      // would make the user press "back" several times to leave the page.
+      if (next.toString() === searchParams.toString()) return
+      setSearchParams(next)
+    },
+    [searchParams, setSearchParams],
+  )
+
   const setFilters = useCallback(
     (values: VacancyFilterValues) => {
-      setSearchParams(serializeFilters({ ...values, page: FIRST_PAGE }))
+      navigate(serializeFilters({ ...values, page: FIRST_PAGE }))
     },
-    [setSearchParams],
+    [navigate],
   )
 
   const setPage = useCallback(
     (page: number) => {
-      setSearchParams((current) => serializeFilters({ ...parseFilters(current), page }))
+      navigate(serializeFilters({ ...filters, page }))
     },
-    [setSearchParams],
+    [filters, navigate],
   )
 
   const resetFilters = useCallback(() => {
-    setSearchParams(new URLSearchParams())
-  }, [setSearchParams])
+    navigate(new URLSearchParams())
+  }, [navigate])
 
   return { filters, setFilters, setPage, resetFilters }
 }

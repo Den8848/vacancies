@@ -106,6 +106,10 @@ describe('VacanciesPage', () => {
     await user.type(search, 'vue{Enter}')
     expect(router.state.location.search).toBe('?q=vue&remote=1')
 
+    const { key } = router.state.location
+    await user.click(screen.getByRole('button', { name: 'Знайти' }))
+    expect(router.state.location.key).toBe(key)
+
     await router.navigate(-1)
     await waitFor(() => expect(search).toHaveValue('react'))
   })
