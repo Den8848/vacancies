@@ -34,6 +34,11 @@
   gap: var(--space-16);
   align-items: center;
   min-width: 0;
+
+  // A long title wraps to several lines on mobile; the avatar stays pinned to the top.
+  @include mobile {
+    align-items: flex-start;
+  }
 }
 
 .heading {

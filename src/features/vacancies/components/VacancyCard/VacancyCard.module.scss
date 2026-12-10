@@ -31,6 +31,9 @@
       'tags tags tags'
       'time time time';
     grid-template-columns: var(--size-avatar-sm) minmax(0, 1fr) auto;
+    // The avatar spans the title and company rows; when it is taller than the text,
+    // the spare height goes below the company instead of between the two lines.
+    grid-template-rows: auto 1fr;
     gap: 0 var(--space-12);
     padding: var(--space-16) var(--space-12) var(--space-16) var(--space-16);
     border-radius: var(--radius-xl);
@@ -41,7 +44,7 @@
   grid-area: avatar;
 
   @include mobile {
-    align-self: center;
+    align-self: start;
   }
 }
 
@@ -85,7 +88,6 @@
   @include text('card-title');
 
   grid-area: title;
-  align-self: end;
 }
 
 .link {
