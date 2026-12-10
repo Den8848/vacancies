@@ -195,6 +195,7 @@ CI (GitHub Actions) runs the formatting check, lint, typecheck, tests and build 
   None of these were in the design, so each follows the existing tokens.
 
 - **Smaller bundle via `zod/mini`.** It would save about 25 kB gzipped, at the cost of rewriting every schema in its functional API. I didn't think that trade-off was worth it here.
+- **A Content Security Policy.** `vercel.json` sets the basic security headers (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`). A CSP would have to list the API origin in `connect-src`, but the API address comes from an environment variable, so a static CSP would either hardcode it or have to be too loose to be worth it.
 
 ### A note on the API address
 
