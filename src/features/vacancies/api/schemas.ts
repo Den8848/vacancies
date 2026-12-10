@@ -1,11 +1,11 @@
 import { z } from 'zod'
 
-export const citySchema = z.object({
+const citySchema = z.object({
   id: z.number().int(),
   name: z.string(),
 })
 
-export const salarySchema = z.object({
+const salarySchema = z.object({
   from: z.number().optional(),
   to: z.number().optional(),
 })
