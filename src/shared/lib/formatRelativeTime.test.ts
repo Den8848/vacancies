@@ -10,7 +10,7 @@ const daysAgo = (days: number) => hoursAgo(days * 24)
 
 describe('formatRelativeTime', () => {
   it('returns "now" for less than a minute', () => {
-    expect(formatRelativeTime(new Date(NOW.getTime() - 30 * 1000), NOW)).toBe('зараз')
+    expect(formatRelativeTime(new Date(NOW.getTime() - 20 * 1000), NOW)).toBe('зараз')
   })
 
   it('treats future dates as now', () => {
@@ -33,6 +33,13 @@ describe('formatRelativeTime', () => {
 
   it('accepts ISO strings', () => {
     expect(formatRelativeTime(hoursAgo(2).toISOString(), NOW)).toBe('2 години тому')
+  })
+
+  // The API returns timestamps exactly N hours before its own clock, and latency shifts them
+  // by a few seconds either way; the label must not flicker between refetches.
+  it.each([-3, 3])('is stable when a whole-hour timestamp is off by %i s', (offsetSeconds) => {
+    const date = new Date(hoursAgo(2).getTime() + offsetSeconds * 1000)
+    expect(formatRelativeTime(date, NOW)).toBe('2 години тому')
   })
 
   it('rounds down to the largest whole unit', () => {

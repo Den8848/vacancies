@@ -2,6 +2,7 @@ import { LOCALE } from './locale'
 
 const MS_IN_SECOND = 1000
 const MINUTE = 60
+const MS_IN_MINUTE = MINUTE * MS_IN_SECOND
 const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 const WEEK = 7 * DAY
@@ -26,8 +27,10 @@ const YESTERDAY = 'вчора'
 
 export const formatRelativeTime = (date: Date | string, now: Date = new Date()): string => {
   const elapsedMs = now.getTime() - new Date(date).getTime()
-  // Dates slightly in the future (clock skew) are treated as "now".
-  const elapsedSeconds = Math.max(0, Math.floor(elapsedMs / MS_IN_SECOND))
+  // Rounded to the nearest minute first: the API returns timestamps exactly N hours before its own
+  // clock, so network latency and clock skew of a few seconds would otherwise flip the result
+  // between N - 1 and N on every refetch. Future dates (skew) are treated as "now".
+  const elapsedSeconds = Math.max(0, Math.round(elapsedMs / MS_IN_MINUTE) * MINUTE)
   const match = UNITS.find(({ seconds }) => elapsedSeconds >= seconds)
 
   if (!match) return wordFormat.format(0, 'second')
