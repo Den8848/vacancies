@@ -34,6 +34,12 @@
   flex-shrink: 0;
   width: var(--size-filter-control);
 
+  // On the second row they share the free space instead of leaving a gap on the right.
+  @include tablet {
+    flex: 1;
+    width: auto;
+  }
+
   @include mobile {
     width: 100%;
   }

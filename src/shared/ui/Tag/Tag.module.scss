@@ -8,4 +8,6 @@
   color: var(--color-text);
   background-color: var(--color-bg);
   border-radius: var(--radius-pill);
+  // A single long tag must wrap instead of pushing the card wider than a 320px screen.
+  overflow-wrap: anywhere;
 }
