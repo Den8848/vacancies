@@ -20,6 +20,12 @@ type Props = {
   renderFavorite?: (vacancy: Vacancy) => ReactNode
 }
 
+// fetch rejects with a TypeError only when the request never reached the server.
+const getErrorDescription = (error: Error) =>
+  error instanceof TypeError
+    ? "Перевірте з'єднання з інтернетом і спробуйте ще раз."
+    : 'Сервіс тимчасово недоступний. Спробуйте ще раз трохи згодом.'
+
 export const VacanciesResults = ({
   query,
   linkState,
@@ -32,25 +38,28 @@ export const VacanciesResults = ({
   if (isPending) return <VacancyListSkeleton />
 
   if (isError) {
-    // A 4xx means the filters themselves are invalid (e.g. an unknown city id in the URL).
-    const canReset = isApiError(error) && error.isClientError
+    // A 422 means the filters themselves are invalid (e.g. an unknown city id in the URL),
+    // so retrying is pointless and resetting is the only way out.
+    if (isApiError(error) && error.isValidationError) {
+      return (
+        <VacanciesStatus
+          isError
+          title="Не вдалося завантажити вакансії"
+          description="Фільтри містять некоректні значення. Скиньте їх, щоб побачити всі вакансії."
+          actions={<Button onClick={onReset}>Скинути фільтри</Button>}
+        />
+      )
+    }
 
     return (
       <VacanciesStatus
         isError
         title="Не вдалося завантажити вакансії"
-        description="Перевірте з'єднання з інтернетом і спробуйте ще раз."
+        description={getErrorDescription(error)}
         actions={
-          <>
-            <Button onClick={() => void refetch()} disabled={isFetching}>
-              Спробувати ще
-            </Button>
-            {canReset && (
-              <Button variant="secondary" onClick={onReset}>
-                Скинути фільтри
-              </Button>
-            )}
-          </>
+          <Button onClick={() => void refetch()} disabled={isFetching}>
+            Спробувати ще
+          </Button>
         }
       />
     )

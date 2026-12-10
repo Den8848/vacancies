@@ -161,12 +161,22 @@ describe('VacanciesPage', () => {
 
     const alert = await screen.findByRole('alert')
     expect(within(alert).getByText('Не вдалося завантажити вакансії')).toBeInTheDocument()
+    expect(within(alert).getByText(/Сервіс тимчасово недоступний/)).toBeInTheDocument()
     expect(within(alert).queryByRole('button', { name: 'Скинути фільтри' })).not.toBeInTheDocument()
 
     await user.click(within(alert).getByRole('button', { name: 'Спробувати ще' }))
 
     expect(await screen.findAllByRole('article')).toHaveLength(2)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('suggests checking the connection when the request fails on the network', async () => {
+    mockVacancies(() => HttpResponse.error())
+    renderWithProviders(undefined, { route: '/' })
+
+    const alert = await screen.findByRole('alert')
+    expect(within(alert).getByText(/Перевірте з'єднання з інтернетом/)).toBeInTheDocument()
+    expect(within(alert).getByRole('button', { name: 'Спробувати ще' })).toBeInTheDocument()
   })
 
   it('offers to reset filters when the API rejects them', async () => {
@@ -177,7 +187,11 @@ describe('VacanciesPage', () => {
     )
     const { user, router } = renderWithProviders(undefined, { route: '/?city=999' })
 
-    await user.click(await screen.findByRole('button', { name: 'Скинути фільтри' }))
+    const alert = await screen.findByRole('alert')
+    expect(within(alert).getByText(/Фільтри містять некоректні значення/)).toBeInTheDocument()
+    expect(within(alert).queryByRole('button', { name: 'Спробувати ще' })).not.toBeInTheDocument()
+
+    await user.click(within(alert).getByRole('button', { name: 'Скинути фільтри' }))
 
     expect(router.state.location.search).toBe('')
     expect(await screen.findAllByRole('article')).toHaveLength(1)

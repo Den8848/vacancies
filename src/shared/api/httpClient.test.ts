@@ -75,6 +75,7 @@ describe('httpClient', () => {
       status: 422,
       message: 'Вкажіть ціле число',
       isClientError: true,
+      isValidationError: true,
     })
   })
 
@@ -84,6 +85,7 @@ describe('httpClient', () => {
     await expect(httpClient.request('/items', { schema: itemSchema })).rejects.toMatchObject({
       status: 500,
       isClientError: false,
+      isValidationError: false,
     })
   })
 })
