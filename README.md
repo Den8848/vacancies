@@ -54,18 +54,19 @@ The value is validated with Zod at startup (`src/shared/config/env.ts`). If it i
 
 ### Scripts
 
-| Command             | What it does                                     |
-| ------------------- | ------------------------------------------------ |
-| `npm run dev`       | Start the dev server                             |
-| `npm run build`     | Type-check and build for production into `dist/` |
-| `npm run preview`   | Serve the production build locally               |
-| `npm run lint`      | Run ESLint                                       |
-| `npm run format`    | Format the code with Prettier                    |
-| `npm run typecheck` | Run the TypeScript compiler without emitting     |
-| `npm test`          | Run tests in watch mode                          |
-| `npm run test:run`  | Run tests once                                   |
-| `npm run test:e2e`  | Run Playwright smoke tests on a production build |
-| `npm run analyze`   | Build and open a bundle size report              |
+| Command                | What it does                                     |
+| ---------------------- | ------------------------------------------------ |
+| `npm run dev`          | Start the dev server                             |
+| `npm run build`        | Type-check and build for production into `dist/` |
+| `npm run preview`      | Serve the production build locally               |
+| `npm run lint`         | Run ESLint                                       |
+| `npm run format`       | Format the code with Prettier                    |
+| `npm run format:check` | Check formatting without writing (used in CI)    |
+| `npm run typecheck`    | Run the TypeScript compiler without emitting     |
+| `npm test`             | Run tests in watch mode                          |
+| `npm run test:run`     | Run tests once                                   |
+| `npm run test:e2e`     | Run Playwright smoke tests on a production build |
+| `npm run analyze`      | Build and open a bundle size report              |
 
 ## Architecture
 
@@ -172,7 +173,7 @@ Playwright builds the app, serves it with `vite preview` and runs in Chromium on
 - loading the details page as a separate chunk;
 - a mobile layout guard: jsdom cannot see layout, so this is the only test that would catch a broken grid.
 
-CI (GitHub Actions) runs lint, typecheck, tests and build on every push and pull request to `main`.
+CI (GitHub Actions) runs the formatting check, lint, typecheck, tests and build on every push and pull request to `main`.
 
 ## What I intentionally didn't do, and why
 
