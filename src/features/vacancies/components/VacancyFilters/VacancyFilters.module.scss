@@ -22,6 +22,11 @@
   @include tablet {
     flex-basis: 100%;
   }
+
+  // In the mobile column, flex-basis would override the fixed control height.
+  @include mobile {
+    flex: none;
+  }
 }
 
 .city,
